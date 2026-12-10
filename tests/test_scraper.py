@@ -117,3 +117,4 @@ def test_ascii_quotes_option_replaces_curly_quotes():
     text = parse_daily_text(html, date(2026, 12, 10), ascii_quotes=True)
 
     assert text.scripture == "Ele 'apega-te' e \"vive\"."
+    
