@@ -1,4 +1,6 @@
-"""Interface gráfica (Tkinter): janela sem moldura, arrastável, com o texto do dia."""
+"""
+Interface gráfica (Tkinter): janela sem moldura, arrastável, com o texto do dia.
+"""
 
 from __future__ import annotations
 

@@ -1,4 +1,6 @@
-"""Estado "já li o texto de hoje" (persistido para sobreviver a reinícios)."""
+"""
+Estado "já li o texto de hoje" (persistido para sobreviver a reinícios).
+"""
 
 from __future__ import annotations
 

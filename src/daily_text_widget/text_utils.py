@@ -1,4 +1,6 @@
-"""Limpeza de texto e diagnóstico de caracteres."""
+"""
+Limpeza de texto e diagnóstico de caracteres.
+"""
 
 from __future__ import annotations
 

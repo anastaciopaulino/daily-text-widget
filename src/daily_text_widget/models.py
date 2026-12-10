@@ -1,4 +1,6 @@
-"""Modelos de dados."""
+"""
+Modelos de dados.
+"""
 
 from __future__ import annotations
 

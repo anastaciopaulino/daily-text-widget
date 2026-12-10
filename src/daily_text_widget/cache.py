@@ -1,4 +1,6 @@
-"""Cache em disco do último texto obtido."""
+"""
+Cache em disco do último texto obtido.
+"""
 
 from __future__ import annotations
 

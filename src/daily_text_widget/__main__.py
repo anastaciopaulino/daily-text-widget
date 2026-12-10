@@ -1,4 +1,6 @@
-"""Ponto de entrada: `python -m daily_text_widget` ou `daily-text-widget`."""
+"""
+Ponto de entrada: `python -m daily_text_widget` ou `daily-text-widget`.
+"""
 
 from __future__ import annotations
 

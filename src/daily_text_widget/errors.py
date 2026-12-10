@@ -1,4 +1,6 @@
-"""Exceções do projeto."""
+"""
+Exceções do projeto.
+"""
 
 from __future__ import annotations
 

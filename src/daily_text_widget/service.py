@@ -1,4 +1,6 @@
-"""Lógica de negócio: decide entre cache e rede."""
+"""
+Lógica de negócio: decide entre cache e rede.
+"""
 
 from __future__ import annotations
 

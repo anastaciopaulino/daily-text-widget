@@ -1,4 +1,6 @@
-"""Leitura e escrita atómica de ficheiros JSON."""
+"""
+Leitura e escrita atómica de ficheiros JSON.
+"""
 
 from __future__ import annotations
 

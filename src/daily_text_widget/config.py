@@ -1,4 +1,6 @@
-"""Constantes e configurações do projeto."""
+"""
+Constantes e configurações do projeto.
+"""
 
 from __future__ import annotations
 
