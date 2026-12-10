@@ -1,4 +1,6 @@
-"""Download e extração do texto do dia a partir do site."""
+"""
+Download e extração do texto do dia a partir do site.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +11,8 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
-from .config import ASCII_QUOTES, BASE_URL, MONTHS_PT, REQUEST_TIMEOUT, USER_AGENT
+from . import config
+from .config import BASE_URL, MONTHS_PT, REQUEST_TIMEOUT, USER_AGENT
 from .errors import NetworkError, ParseError
 from .models import DailyText
 from .text_utils import normalize_text
@@ -30,16 +33,26 @@ def _collapse_spaces(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def parse_daily_text(html: str, day: date, *, normalize: bool = True) -> DailyText:
+def parse_daily_text(
+    html: str,
+    day: date,
+    *,
+    normalize: bool = True,
+    ascii_quotes: bool | None = None,
+) -> DailyText:
     """Extrai o texto de `day` do HTML da página.
 
     A página mostra vários dias seguidos (ontem, hoje, amanhã), cada um com um
     título do tipo "Quinta-feira, 10 de dezembro". Procuramos o título do dia
     pedido e juntamos os parágrafos que vêm depois dele, até ao título seguinte
     ou até à linha que fecha o bloco do dia.
+
+    `ascii_quotes=None` usa a opção global de `config.ASCII_QUOTES`.
     """
+    if ascii_quotes is None:
+        ascii_quotes = config.ASCII_QUOTES
     clean = (
-        (lambda t: normalize_text(t, ascii_quotes=ASCII_QUOTES)) if normalize else _collapse_spaces
+        (lambda t: normalize_text(t, ascii_quotes=ascii_quotes)) if normalize else _collapse_spaces
     )
     soup = BeautifulSoup(html, "html.parser")
 
