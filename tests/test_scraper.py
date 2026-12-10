@@ -98,7 +98,7 @@ def test_strips_invisible_and_private_use_characters():
         "<p>Comen\u00adtário.</p>"
     )
 
-    text = parse_daily_text(html, date(2026, 12, 10))
+    text = parse_daily_text(html, date(2026, 12, 10), ascii_quotes=False)
 
     assert text.scripture == "Ele disse: \u2018apega-te\u2019 ."
     assert text.commentary == "Comentário."
@@ -109,3 +109,11 @@ def test_normalize_false_keeps_raw_characters():
     html = "<h2>10 de dezembro</h2><p>a\ue000b</p>"
 
     assert parse_daily_text(html, date(2026, 12, 10), normalize=False).scripture == "a\ue000b"
+
+
+def test_ascii_quotes_option_replaces_curly_quotes():
+    html = "<h2>10 de dezembro</h2><p>Ele \u2018apega-te\u2019 e \u201cvive\u201d.</p>"
+
+    text = parse_daily_text(html, date(2026, 12, 10), ascii_quotes=True)
+
+    assert text.scripture == "Ele 'apega-te' e \"vive\"."
